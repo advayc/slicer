@@ -1,8 +1,12 @@
 import { readFileSync, existsSync, writeFileSync } from 'node:fs'
 
+type PackageLock = {
+  packages: Record<string, { dev?: boolean; version: string; license?: string }>
+}
+
 const root = new URL('../', import.meta.url)
-const read = (path) => readFileSync(new URL(path, root), 'utf8')
-const lock = JSON.parse(read('package-lock.json'))
+const read = (path: string) => readFileSync(new URL(path, root), 'utf8')
+const lock = JSON.parse(read('package-lock.json')) as PackageLock
 const documents = [
   'Strata uses the Muon3D Slicer Engine and OrcaSlicer profiles in a Web Worker. Engine notices, license, and source locations are available in engine/NOTICE, engine/LICENSE, engine/THIRD-PARTY-NOTICES.md, engine/SOURCE.md, and profiles/SOURCE.json.',
   'CAD import uses facilities provided by Open CASCADE Technology via occt-import-js. The corresponding library code and build instructions are available at https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2 and https://github.com/Open-Cascade-SAS/OCCT/tree/d2abb6d844231cb8f29be6894440874a4700e4a5. The Open CASCADE LGPL exception is included below.',
@@ -11,6 +15,7 @@ const documents = [
 for (const [directory, entry] of Object.entries(lock.packages)) {
   if (!directory || entry.dev || !directory.includes('node_modules/')) continue
   const name = directory.split('node_modules/').pop()
+  if (!name) throw new Error('Invalid dependency path: ' + directory)
   const path =
     ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license', 'LICENCE']
       .map((n) => directory + '/' + n)

@@ -1,6 +1,6 @@
 # Runtime and asset provenance
 
-The build consumes local copies so a fresh installation needs no GitHub downloads. These are the inputs for [scripts/prepare.mjs](../scripts/prepare.mjs). Generated browser assets are ignored by Git and recreated during installation, development and production builds.
+The build consumes local copies so a fresh installation needs no GitHub downloads. These are the inputs for [scripts/prepare.ts](../scripts/prepare.ts). Generated browser assets are ignored by Git and recreated during installation, development and production builds.
 
 ## Engine and profiles
 
@@ -17,7 +17,7 @@ The upstream delivery is [Muon3D Slicer Engine v0.6.0-m1.9](https://github.com/M
 To regenerate the compatibility table for this release, install dependencies, unpack the profile archive and run the following from the project root. The verification checks the process and filament lists of all 1,042 upstream machine presets against the release goldens before writing. The application applies its own compatibility filters when it opens the catalog.
 
 ```sh
-node scripts/compatibility.mjs /path/to/muon3d-slicer-profiles-0.6.0-m1.9/goldens.json.gz
+node scripts/compatibility.ts /path/to/muon3d-slicer-profiles-0.6.0-m1.9/goldens.json.gz
 npm run prepare
 npm run test:catalog
 ```
@@ -26,6 +26,5 @@ npm run test:catalog
 
 - [occt-import-js](https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2) loads [Open CASCADE](https://github.com/Open-Cascade-SAS/OCCT/tree/d2abb6d844231cb8f29be6894440874a4700e4a5). The library license and exception appear in `OCCT-LICENSE` and `OCCT_LGPL_EXCEPTION.txt`.
 - [rhino3dm](https://github.com/mcneel/rhino3dm/tree/9a290d0247544936565618451dd822ccde14be64), [openNURBS](https://github.com/mcneel/opennurbs/tree/3f83e25d9f65bae2bf2a476ad73d7161796f2e6c) and [Draco](https://github.com/google/draco/tree/9036ecd96bfe9746046117607bc17366894ec8e1) supply the Rhino reader. Their license files are saved beside this document.
-- [scripts/notices.mjs](../scripts/notices.mjs) builds `public/THIRD-PARTY-NOTICES.txt` from installed dependencies and the additional license files here, including the saxes, Inter and Lucide notices.
+- [scripts/notices.ts](../scripts/notices.ts) builds `public/THIRD-PARTY-NOTICES.txt` from installed dependencies and the additional license files here, including the saxes, Inter and Lucide notices.
 - The plate, icon artwork specific to Strata, filament spool and example geometry are drawn in the application. Sliced package thumbnails are rendered locally from the job. The printer covers above are the only shipped raster artwork.
-

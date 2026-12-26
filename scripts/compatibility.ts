@@ -4,21 +4,43 @@ import { Worker } from 'node:worker_threads'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { EngineConnection, nodeWorkerTransport } from '@muon3d/slicer-engine-protocol'
+import { connectNodeWorker } from './engineWorker.ts'
+
+type ProfileIndex = {
+  all: { path: string }
+  library: string
+  set: string
+  vendors: { printers: unknown[] }[]
+}
+
+type VendorBundle = {
+  vendor: { id: string; [key: string]: unknown }
+  models: Record<string, Record<string, unknown>>
+  presets: Record<string, Record<string, Record<string, unknown>>>
+}
 
 const root = new URL('../public/', import.meta.url)
-const read = (file) => readFileSync(new URL(file, root))
-const index = JSON.parse(read('profiles/index.json'))
-const { vendors } = JSON.parse(gunzipSync(read('../vendor/' + index.all.path)))
-const manifest = JSON.parse(read('engine/manifest.json'))
+const read = (file: string) => readFileSync(new URL(file, root))
+const index = JSON.parse(read('profiles/index.json').toString('utf8')) as ProfileIndex
+const { vendors } = JSON.parse(gunzipSync(read('../vendor/' + index.all.path)).toString('utf8')) as {
+  vendors: VendorBundle[]
+}
+const manifest = JSON.parse(read('engine/manifest.json').toString('utf8')) as { host: { file: string } }
 const host = new Worker(new URL('engine/' + manifest.host.file, root))
-const connection = new EngineConnection(nodeWorkerTransport(host))
-const golden = process.argv[2] && JSON.parse(gunzipSync(readFileSync(process.argv[2])))
-const hash = (list) => createHash('sha256').update(list.slice().sort().join('\n')).digest('hex')
+const connection = connectNodeWorker(host)
+const golden = process.argv[2]
+  ? (JSON.parse(gunzipSync(readFileSync(process.argv[2])).toString('utf8')) as {
+      compatibility: Record<
+        string,
+        Record<string, { processes: string; filaments: string; counts?: Record<string, number> }>
+      >
+    })
+  : undefined
+const hash = (list: string[]) => createHash('sha256').update(list.slice().sort().join('\n')).digest('hex')
 
-function folder(bundle) {
+function folder(bundle: VendorBundle) {
   const { id, ...index } = bundle.vendor
-  const files = {}
+  const files: Record<string, Record<string, unknown>> = {}
   for (const [kind, entries] of Object.entries({ machine_model: bundle.models, ...bundle.presets })) {
     index[kind + '_list'] = Object.entries(entries).map(([name, config], i) => {
       const sub_path = kind + '/' + i + '.json'
@@ -32,8 +54,16 @@ function folder(bundle) {
 try {
   await connection.open({ name: 'Strata profile verification', version: '1' })
   await connection.request('load', { variant: 'st' })
-  const library = folder(vendors.find((v) => v.vendor.id === index.library))
-  const data = {}
+  const libraryBundle = vendors.find((v) => v.vendor.id === index.library)
+  if (!libraryBundle) throw new Error('Missing shared filament library.')
+  const library = folder(libraryBundle)
+  const data: Record<
+    string,
+    {
+      machines: Record<string, { processes: string[]; filaments: string[] }>
+      restricted: Record<string, string[]>
+    }
+  > = {}
   let mismatches = 0,
     count = 0
   for (const v of vendors) {
@@ -45,7 +75,8 @@ try {
       compatibility: true,
       presets: [],
     })
-    const machines = {}
+    if (!compatibility) throw new Error('The engine returned no profile compatibility data.')
+    const machines: Record<string, { processes: string[]; filaments: string[] }> = {}
     for (const { printer, processes, filaments } of compatibility) {
       const expected = golden?.compatibility[id][printer]
       if (

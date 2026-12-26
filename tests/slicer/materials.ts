@@ -3,17 +3,32 @@
 import { runnerImport } from 'vite'
 import { writeFileSync } from 'node:fs'
 
-const load = async (name) => (await runnerImport(name, { configFile: false })).module
-const { localCatalog } = await load('./tests/slicer/library.ts')
-const { loadPrinter } = await load('./src/slicer/profiles.ts')
+type LibraryModule = typeof import('./library.ts')
+type ProfilesModule = typeof import('../../src/slicer/profiles.ts')
+type SettingsModule = typeof import('../../src/slicer/settings.ts')
+
+type MaterialsReport = {
+  printers: number
+  materialPresets: number
+  pairs: number
+  ready: number
+  needsCorrection: number
+  lengthOnly: number
+  reasons: Record<string, number>
+  failures: { name: string; material: string; preset: string; message: string }[]
+}
+
+const load = async <T>(name: string) => (await runnerImport(name, { configFile: false })).module as T
+const { localCatalog } = await load<LibraryModule>('./tests/slicer/library.ts')
+const { loadPrinter } = await load<ProfilesModule>('./src/slicer/profiles.ts')
 const { defaultSettings, groups, resolveSettings, settingsIssue, validateValue, valueFor } =
-  await load('./src/slicer/settings.ts')
+  await load<SettingsModule>('./src/slicer/settings.ts')
 
 const catalog = localCatalog()
 const filter = new RegExp(process.argv[2] || '', 'i')
 const fields = groups.flatMap((group) => group.fields).filter((field) => field.material)
-const filaments = new Set()
-const report = {
+const filaments = new Set<string>()
+const report: MaterialsReport = {
   printers: 0,
   materialPresets: 0,
   pairs: 0,
@@ -29,7 +44,7 @@ for (const { name } of catalog.profiles) {
   const settings = defaultSettings(printer)
   // A material can be available only in certain processes. Resolve it once
   // per machine with the first compatible process, favoring the default.
-  const choices = new Map()
+  const choices = new Map<string, string>()
   for (const preset of new Set([settings.process, ...printer.processes])) {
     for (const material of printer.materials(preset)) {
       if (!choices.has(material)) choices.set(material, preset)
@@ -61,7 +76,12 @@ for (const { name } of catalog.profiles) {
       }
       report.ready++
     } catch (error) {
-      report.failures.push({ name, material, preset, message: error.message })
+      report.failures.push({
+        name,
+        material,
+        preset,
+        message: error instanceof Error ? error.message : String(error),
+      })
     }
   }
   report.printers++

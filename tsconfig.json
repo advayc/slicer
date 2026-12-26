@@ -16,5 +16,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "tests", "*.config.ts", "e2e"]
+  "include": ["src", "tests", "scripts", "*.config.ts", "e2e"]
 }

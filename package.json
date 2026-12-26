@@ -14,13 +14,13 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "pretest:e2e": "npm run build",
-    "test:catalog": "node tests/motion/catalog.mjs",
-    "test:materials": "node tests/slicer/materials.mjs",
-    "test:studio": "node tests/package3mf/studio.mjs",
+    "test:catalog": "node tests/motion/catalog.ts",
+    "test:materials": "node tests/slicer/materials.ts",
+    "test:studio": "node tests/package3mf/studio.ts",
     "format:check": "prettier --check src e2e tests scripts vite.config.ts playwright.config.ts index.html",
-    "prepare": "node scripts/prepare.mjs",
-    "prebuild": "node scripts/prepare.mjs",
-    "predev": "node scripts/prepare.mjs"
+    "prepare": "node scripts/prepare.ts",
+    "prebuild": "node scripts/prepare.ts",
+    "predev": "node scripts/prepare.ts"
   },
   "prettier": {
     "semi": false,
