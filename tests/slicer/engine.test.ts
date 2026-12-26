@@ -31,7 +31,7 @@ beforeAll(async () => {
   const manifest = JSON.parse(readFileSync('public/engine/manifest.json', 'utf8'))
   const host = new Worker(resolve('public/engine/', manifest.host.file))
   engine = new EngineConnection(nodeWorkerTransport(host as unknown as NodeMessageEndpoint))
-  const { engine: info } = await engine.open({ name: 'Strata verification', version: '1' })
+  const { engine: info } = await engine.open({ name: 'Slicer verification', version: '1' })
   expect(info.orca.commit).toBe(catalog.index.engine.orca.commit)
   expect(info.commit).toBe(catalog.index.source.commit)
   await engine.request('load', { variant: 'st' })

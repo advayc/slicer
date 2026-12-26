@@ -439,7 +439,7 @@ export function Actions({
             </button>
             <button onClick={() => w.exportFile('project')}>
               <FileCode2 />
-              Project .strata
+              Project .slicer
             </button>
           </Menu>
         </div>

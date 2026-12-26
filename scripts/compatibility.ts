@@ -52,7 +52,7 @@ function folder(bundle: VendorBundle) {
 }
 
 try {
-  await connection.open({ name: 'Strata profile verification', version: '1' })
+  await connection.open({ name: 'Slicer profile verification', version: '1' })
   await connection.request('load', { variant: 'st' })
   const libraryBundle = vendors.find((v) => v.vendor.id === index.library)
   if (!libraryBundle) throw new Error('Missing shared filament library.')

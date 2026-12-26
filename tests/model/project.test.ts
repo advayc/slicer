@@ -56,7 +56,7 @@ async function editHeader(edit: (header: Header) => void) {
   return new Blob([prefix, updated, bytes.slice(12 + size)])
 }
 
-describe('Strata projects', () => {
+describe('Slicer projects', () => {
   it('round-trips printer, UTF-8 names, settings and untransformed meshes with fresh identities', async () => {
     const loaded = await decodeProject(encoded, catalog)
     expect(loaded.printer.ref).toEqual(project.printer.ref)

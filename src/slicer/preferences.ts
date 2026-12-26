@@ -3,8 +3,8 @@ import { customFields, defaultSettings, isCustom, validateValue, type Settings, 
 
 // One machine setup per printer model, shared by its nozzle variants. No
 // geometry, user names, print profiles, temperatures or scripts are stored.
-const selectionKey = 'strata.selection.v1'
-const machineKey = (p: Printer) => 'strata.machine.v1.' + p.ref.vendor + '.' + p.ref.model
+const selectionKey = 'slicer.selection.v1'
+const machineKey = (p: Printer) => 'slicer.machine.v1.' + p.ref.vendor + '.' + p.ref.model
 
 function read(key: string) {
   try {

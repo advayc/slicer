@@ -38,7 +38,7 @@ const catalog = makeCatalog(JSON.parse(read('profiles/index.json').toString('utf
 const manifest = JSON.parse(read('engine/manifest.json').toString('utf8')) as { host: { file: string } }
 const worker = new Worker(new URL('engine/' + manifest.host.file, root))
 const engine = connectNodeWorker(worker)
-const tmp = mkdtempSync(join(tmpdir(), 'strata-studio-'))
+const tmp = mkdtempSync(join(tmpdir(), 'slicer-studio-'))
 async function checkPackage(
   printer: Awaited<ReturnType<typeof loadPrinter>>,
   settings: ReturnType<typeof defaultSettings>,

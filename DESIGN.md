@@ -1,5 +1,5 @@
 ---
-name: Strata
+name: Slicer
 description: A browser-local FDM slicer with a measured build plate and a compact print inspector.
 colors:
   blue: "#2864e8"
@@ -148,13 +148,13 @@ components:
     padding: "{spacing.tight}"
 ---
 
-# Design System: Strata
+# Design System: Slicer
 
 ## Overview
 
 **Creative North Star: "The Matte Sample Board"**
 
-Strata puts the part on a softly lit, measured surface. The grid shows scale, a shadow shows where the part meets the bed, and the color of the spool carries through to the model. White controls around the plate give the eye a steady reference as the camera moves.
+Slicer puts the part on a softly lit, measured surface. The grid shows scale, a shadow shows where the part meets the bed, and the color of the spool carries through to the model. White controls around the plate give the eye a steady reference as the camera moves.
 
 The inspector pairs small pictures with useful measurements. A printer comes with its nozzle and build volume. A spool comes with both temperatures. Short labels and aligned numerals make it easy to compare settings without losing sight of the geometry.
 

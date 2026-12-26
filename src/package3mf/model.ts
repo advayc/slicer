@@ -68,7 +68,7 @@ export function* model(objects: PlateObject[], version: string) {
   <metadata name="Application">BambuStudio-${compatibility}</metadata>
   <metadata name="OrcaSlicer">${escapeXml(version)}</metadata>
   <metadata name="BambuStudio:3mfVersion">1</metadata>
-  <metadata name="Description">Sliced with OrcaSlicer via Muon3D. Packaged by Strata.</metadata>
+  <metadata name="Description">Sliced with OrcaSlicer via Muon3D. Packaged by Slicer.</metadata>
   <resources>`
   for (const [i, item] of objects.entries()) {
     yield `<object id="${i + 1}" type="model" name="${escapeXml(item.name)}">`

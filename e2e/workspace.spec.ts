@@ -63,12 +63,28 @@ async function noOverflow(page: Page) {
   expect(result).toEqual([])
 }
 
+test('uploads G-code and previews the toolpath', async ({ workspace: page }) => {
+  const code = ['G90', 'M83', 'G1 X10 Y10 Z0.2 F600', 'G1 X20 E1', ';LAYER:1', 'G1 Z0.4', 'G1 X30 E1'].join(
+    '\n',
+  )
+  await page.getByLabel('Import models or G-code').setInputFiles({
+    name: 'uploaded.gcode',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(code),
+  })
+  await expect(page.getByRole('heading', { name: 'G-code preview' })).toBeVisible({ timeout: 30000 })
+  await expect(page.locator('.timeline')).toBeVisible()
+  await expect(page.getByRole('slider', { name: 'Layer', exact: true })).toHaveAttribute('max', '2')
+  await page.getByRole('button', { name: /View G-code/ }).click()
+  await expect(page.getByRole('dialog')).toContainText('G1 X30 E1')
+})
+
 test('slice a STEP file, scrub the exact moves, read G-code and export both formats', async ({
   workspace: page,
   browserName,
 }) => {
   await expect(page.locator('.slice')).toBeDisabled()
-  await page.getByLabel('Import CAD files').setInputFiles(path('box.step'))
+  await page.getByLabel('Import models or G-code').setInputFiles(path('box.step'))
   await expect(button(page, 'Objects on plate')).toContainText('12 × 16 × 5 mm', { timeout: 45000 })
   await enter(page.getByLabel('Layer height', { exact: true }), '0.12')
   await button(page, 'Increase Wall loops').click()
@@ -152,7 +168,7 @@ test('slice a STEP file, scrub the exact moves, read G-code and export both form
 test('slices native saved solids and 3D interchange meshes on one plate', async ({ workspace: page }) => {
   const files = await cadSamples()
   for (const file of files) {
-    await page.getByLabel('Import CAD files').setInputFiles(file)
+    await page.getByLabel('Import models or G-code').setInputFiles(file)
     await button(page, 'Objects on plate')
       .filter({ hasText: file.name })
       .or(page.locator('.notice.error'))
@@ -212,7 +228,7 @@ test('transform parts, undo, arrange, and round-trip a project and STL', async (
   await enter(page.getByLabel('Project name'), 'Two cubes')
   await button(page, 'Project menu').click()
   const project = await download(page, page.getByRole('button', { name: /Save project/ }))
-  expect(project.name).toBe('Two_cubes.strata')
+  expect(project.name).toBe('Two_cubes.slicer')
   await button(page, 'Project menu').click()
   const stl = await download(page, button(page, 'Export plate as STL'))
   expect(stl.bytes.readUInt32LE(80)).toBe(24)
@@ -220,7 +236,7 @@ test('transform parts, undo, arrange, and round-trip a project and STL', async (
   await button(page, 'Clear plate').click()
   await expect(page.getByText('Drop a model here')).toBeVisible()
   await page
-    .getByLabel('Open Strata project')
+    .getByLabel('Open slicer project')
     .setInputFiles({ name: project.name, mimeType: 'application/octet-stream', buffer: project.bytes })
   await expect(button(page, 'Project menu')).toContainText('Two cubes')
   await expect(button(page, 'Objects on plate')).toContainText('25 × 25 × 25 mm')
@@ -233,7 +249,7 @@ test('transform parts, undo, arrange, and round-trip a project and STL', async (
   await button(page, 'Project menu').click()
   await button(page, 'Clear plate').click()
   await page
-    .getByLabel('Import CAD files')
+    .getByLabel('Import models or G-code')
     .setInputFiles({ name: stl.name, mimeType: 'model/stl', buffer: stl.bytes })
   await expect(button(page, 'Objects on plate')).toContainText(stl.name)
 })
@@ -375,7 +391,7 @@ test('exports a Bambu package with length alone when the slicer omits mass', asy
   await page.getByLabel('Search filament presets').fill('Generic EVA @System')
   await page.getByRole('dialog').getByText('Generic EVA', { exact: true }).click()
   await expect(page.getByText(/Enter the filament density/)).toBeVisible()
-  await page.getByLabel('Import CAD files').setInputFiles(path('box.step'))
+  await page.getByLabel('Import models or G-code').setInputFiles(path('box.step'))
   await expect(button(page, 'Objects on plate')).toContainText('box.step', { timeout: 45000 })
   await slice(page)
   await expect(page.locator('.warnings')).toContainText('No filament density is set')
@@ -422,7 +438,7 @@ test('invalid imports preserve a loaded model, drag and drop works, and cancella
   workspace: page,
 }) => {
   await example(page)
-  const files = page.getByLabel('Import CAD files')
+  const files = page.getByLabel('Import models or G-code')
   await files.setInputFiles({
     name: 'truncated.stl',
     mimeType: 'model/stl',
@@ -506,7 +522,7 @@ test('reuses the worker scripts when a second model is sliced, inspected and pac
   workspace: page,
 }) => {
   await page
-    .getByLabel('Import CAD files')
+    .getByLabel('Import models or G-code')
     .setInputFiles([path('box.brep'), path('box.iges'), path('box.step')])
   await expect(button(page, 'Objects on plate')).toContainText('box.step', { timeout: 45000 })
   await button(page, 'Objects on plate').click()
@@ -574,10 +590,10 @@ test('imports every advertised extension together and preserves all parts in STL
 }) => {
   test.setTimeout(240000)
   const files = await allExports()
-  const input = page.getByLabel('Import CAD files')
+  const input = page.getByLabel('Import models or G-code')
   const types = (await input.getAttribute('accept'))!
     .split(',')
-    .filter((ext) => ext !== '.strata')
+    .filter((ext) => ext !== '.slicer' && !['.gcode', '.gco', '.g'].includes(ext))
     .sort()
   expect(files.map((file) => file.name.slice(file.name.lastIndexOf('.')).toLowerCase()).sort()).toEqual(types)
   await input.setInputFiles(files)

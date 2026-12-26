@@ -32,7 +32,7 @@ export function Header({ w, open, importFile, openProject }: Common & { openProj
       <div className="header-start">
         <div className="brand">
           <Mark />
-          <span>Strata</span>
+          <span>Slicer</span>
         </div>
         <span className="divider" />
         {edit ? (
