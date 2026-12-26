@@ -1,0 +1,56 @@
+{
+  "name": "strata-slicer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "pretest:e2e": "npm run build",
+    "test:catalog": "node tests/motion/catalog.mjs",
+    "test:materials": "node tests/slicer/materials.mjs",
+    "test:studio": "node tests/package3mf/studio.mjs",
+    "format:check": "prettier --check src e2e tests scripts vite.config.ts playwright.config.ts index.html",
+    "prepare": "node scripts/prepare.mjs",
+    "prebuild": "node scripts/prepare.mjs",
+    "predev": "node scripts/prepare.mjs"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 110
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@muon3d/slicer-engine-protocol": "file:vendor/muon3d-slicer-engine-protocol-2.4.0.tgz",
+    "@noble/hashes": "2.5.1",
+    "fast-png": "8.0.0",
+    "fflate": "0.8.4",
+    "lucide-react": "1.96.0",
+    "occt-import-js": "0.0.23",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rhino3dm": "9.2.0",
+    "saxes": "6.0.0",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.160.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

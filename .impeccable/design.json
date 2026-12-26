@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T01:31:42.865Z",
+  "title": "Design System: Strata",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Selection blue",
+        "tonalRamp": [
+          "oklch(15% 0.20962 262.95)",
+          "oklch(26% 0.20962 262.95)",
+          "oklch(38% 0.20962 262.95)",
+          "oklch(49% 0.20962 262.95)",
+          "oklch(61% 0.20962 262.95)",
+          "oklch(72% 0.20962 262.95)",
+          "oklch(84% 0.20962 262.95)",
+          "oklch(95% 0.20962 262.95)"
+        ]
+      },
+      "blue-hover": {
+        "role": "primary",
+        "displayName": "Button hover blue",
+        "tonalRamp": [
+          "oklch(15% 0.20792 263.12)",
+          "oklch(26% 0.20792 263.12)",
+          "oklch(38% 0.20792 263.12)",
+          "oklch(49% 0.20792 263.12)",
+          "oklch(61% 0.20792 263.12)",
+          "oklch(72% 0.20792 263.12)",
+          "oklch(84% 0.20792 263.12)",
+          "oklch(95% 0.20792 263.12)"
+        ]
+      },
+      "blue-pressed": {
+        "role": "primary",
+        "displayName": "Pressed blue",
+        "tonalRamp": [
+          "oklch(15% 0.20436 263.36)",
+          "oklch(26% 0.20436 263.36)",
+          "oklch(38% 0.20436 263.36)",
+          "oklch(49% 0.20436 263.36)",
+          "oklch(61% 0.20436 263.36)",
+          "oklch(72% 0.20436 263.36)",
+          "oklch(84% 0.20436 263.36)",
+          "oklch(95% 0.20436 263.36)"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Pale selection blue",
+        "tonalRamp": [
+          "oklch(15% 0.02027 264.47)",
+          "oklch(26% 0.02027 264.47)",
+          "oklch(38% 0.02027 264.47)",
+          "oklch(49% 0.02027 264.47)",
+          "oklch(61% 0.02027 264.47)",
+          "oklch(72% 0.02027 264.47)",
+          "oklch(84% 0.02027 264.47)",
+          "oklch(95% 0.02027 264.47)"
+        ]
+      },
+      "filament": {
+        "role": "secondary",
+        "displayName": "Default filament orange",
+        "tonalRamp": [
+          "oklch(15% 0.18164 40.68)",
+          "oklch(26% 0.18164 40.68)",
+          "oklch(38% 0.18164 40.68)",
+          "oklch(49% 0.18164 40.68)",
+          "oklch(61% 0.18164 40.68)",
+          "oklch(72% 0.18164 40.68)",
+          "oklch(84% 0.18164 40.68)",
+          "oklch(95% 0.18164 40.68)"
+        ]
+      },
+      "travel": {
+        "role": "secondary",
+        "displayName": "Travel blue",
+        "tonalRamp": [
+          "oklch(15% 0.08966 254.19)",
+          "oklch(26% 0.08966 254.19)",
+          "oklch(38% 0.08966 254.19)",
+          "oklch(49% 0.08966 254.19)",
+          "oklch(61% 0.08966 254.19)",
+          "oklch(72% 0.08966 254.19)",
+          "oklch(84% 0.08966 254.19)",
+          "oklch(95% 0.08966 254.19)"
+        ]
+      },
+      "walls": {
+        "role": "secondary",
+        "displayName": "Wall orange",
+        "tonalRamp": [
+          "oklch(15% 0.16937 44.43)",
+          "oklch(26% 0.16937 44.43)",
+          "oklch(38% 0.16937 44.43)",
+          "oklch(49% 0.16937 44.43)",
+          "oklch(61% 0.16937 44.43)",
+          "oklch(72% 0.16937 44.43)",
+          "oklch(84% 0.16937 44.43)",
+          "oklch(95% 0.16937 44.43)"
+        ]
+      },
+      "infill": {
+        "role": "secondary",
+        "displayName": "Infill indigo",
+        "tonalRamp": [
+          "oklch(15% 0.16294 268.48)",
+          "oklch(26% 0.16294 268.48)",
+          "oklch(38% 0.16294 268.48)",
+          "oklch(49% 0.16294 268.48)",
+          "oklch(61% 0.16294 268.48)",
+          "oklch(72% 0.16294 268.48)",
+          "oklch(84% 0.16294 268.48)",
+          "oklch(95% 0.16294 268.48)"
+        ]
+      },
+      "solid-layers": {
+        "role": "secondary",
+        "displayName": "Solid layer gold",
+        "tonalRamp": [
+          "oklch(15% 0.14295 79.94)",
+          "oklch(26% 0.14295 79.94)",
+          "oklch(38% 0.14295 79.94)",
+          "oklch(49% 0.14295 79.94)",
+          "oklch(61% 0.14295 79.94)",
+          "oklch(72% 0.14295 79.94)",
+          "oklch(84% 0.14295 79.94)",
+          "oklch(95% 0.14295 79.94)"
+        ]
+      },
+      "supports": {
+        "role": "secondary",
+        "displayName": "Support green",
+        "tonalRamp": [
+          "oklch(15% 0.12956 169.86)",
+          "oklch(26% 0.12956 169.86)",
+          "oklch(38% 0.12956 169.86)",
+          "oklch(49% 0.12956 169.86)",
+          "oklch(61% 0.12956 169.86)",
+          "oklch(72% 0.12956 169.86)",
+          "oklch(84% 0.12956 169.86)",
+          "oklch(95% 0.12956 169.86)"
+        ]
+      },
+      "adhesion": {
+        "role": "secondary",
+        "displayName": "Adhesion violet",
+        "tonalRamp": [
+          "oklch(15% 0.15084 307.49)",
+          "oklch(26% 0.15084 307.49)",
+          "oklch(38% 0.15084 307.49)",
+          "oklch(49% 0.15084 307.49)",
+          "oklch(61% 0.15084 307.49)",
+          "oklch(72% 0.15084 307.49)",
+          "oklch(84% 0.15084 307.49)",
+          "oklch(95% 0.15084 307.49)"
+        ]
+      },
+      "other": {
+        "role": "secondary",
+        "displayName": "Other moves gray",
+        "tonalRamp": [
+          "oklch(15% 0.01875 264.45)",
+          "oklch(26% 0.01875 264.45)",
+          "oklch(38% 0.01875 264.45)",
+          "oklch(49% 0.01875 264.45)",
+          "oklch(61% 0.01875 264.45)",
+          "oklch(72% 0.01875 264.45)",
+          "oklch(84% 0.01875 264.45)",
+          "oklch(95% 0.01875 264.45)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Pale warning amber",
+        "tonalRamp": [
+          "oklch(15% 0.02931 80.66)",
+          "oklch(26% 0.02931 80.66)",
+          "oklch(38% 0.02931 80.66)",
+          "oklch(49% 0.02931 80.66)",
+          "oklch(61% 0.02931 80.66)",
+          "oklch(72% 0.02931 80.66)",
+          "oklch(84% 0.02931 80.66)",
+          "oklch(95% 0.02931 80.66)"
+        ]
+      },
+      "outside": {
+        "role": "tertiary",
+        "displayName": "Out-of-bounds coral",
+        "tonalRamp": [
+          "oklch(15% 0.19672 20.06)",
+          "oklch(26% 0.19672 20.06)",
+          "oklch(38% 0.19672 20.06)",
+          "oklch(49% 0.19672 20.06)",
+          "oklch(61% 0.19672 20.06)",
+          "oklch(72% 0.19672 20.06)",
+          "oklch(84% 0.19672 20.06)",
+          "oklch(95% 0.19672 20.06)"
+        ]
+      },
+      "viewer": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "tonalRamp": [
+          "oklch(15% 0.00624 255.47)",
+          "oklch(26% 0.00624 255.47)",
+          "oklch(38% 0.00624 255.47)",
+          "oklch(49% 0.00624 255.47)",
+          "oklch(61% 0.00624 255.47)",
+          "oklch(72% 0.00624 255.47)",
+          "oklch(84% 0.00624 255.47)",
+          "oklch(95% 0.00624 255.47)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel white",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "oklch(15% 0.03752 259.99)",
+          "oklch(26% 0.03752 259.99)",
+          "oklch(38% 0.03752 259.99)",
+          "oklch(49% 0.03752 259.99)",
+          "oklch(61% 0.03752 259.99)",
+          "oklch(72% 0.03752 259.99)",
+          "oklch(84% 0.03752 259.99)",
+          "oklch(95% 0.03752 259.99)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15% 0.03988 260.31)",
+          "oklch(26% 0.03988 260.31)",
+          "oklch(38% 0.03988 260.31)",
+          "oklch(49% 0.03988 260.31)",
+          "oklch(61% 0.03988 260.31)",
+          "oklch(72% 0.03988 260.31)",
+          "oklch(84% 0.03988 260.31)",
+          "oklch(95% 0.03988 260.31)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider gray",
+        "tonalRamp": [
+          "oklch(15% 0.01211 259.82)",
+          "oklch(26% 0.01211 259.82)",
+          "oklch(38% 0.01211 259.82)",
+          "oklch(49% 0.01211 259.82)",
+          "oklch(61% 0.01211 259.82)",
+          "oklch(72% 0.01211 259.82)",
+          "oklch(84% 0.01211 259.82)",
+          "oklch(95% 0.01211 259.82)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field gray",
+        "tonalRamp": [
+          "oklch(15% 0.01564 257.2)",
+          "oklch(26% 0.01564 257.2)",
+          "oklch(38% 0.01564 257.2)",
+          "oklch(49% 0.01564 257.2)",
+          "oklch(61% 0.01564 257.2)",
+          "oklch(72% 0.01564 257.2)",
+          "oklch(84% 0.01564 257.2)",
+          "oklch(95% 0.01564 257.2)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Row hover",
+        "tonalRamp": [
+          "oklch(15% 0.00741 260.73)",
+          "oklch(26% 0.00741 260.73)",
+          "oklch(38% 0.00741 260.73)",
+          "oklch(49% 0.00741 260.73)",
+          "oklch(61% 0.00741 260.73)",
+          "oklch(72% 0.00741 260.73)",
+          "oklch(84% 0.00741 260.73)",
+          "oklch(95% 0.00741 260.73)"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled blue-gray",
+        "tonalRamp": [
+          "oklch(15% 0.02639 259.05)",
+          "oklch(26% 0.02639 259.05)",
+          "oklch(38% 0.02639 259.05)",
+          "oklch(49% 0.02639 259.05)",
+          "oklch(61% 0.02639 259.05)",
+          "oklch(72% 0.02639 259.05)",
+          "oklch(84% 0.02639 259.05)",
+          "oklch(95% 0.02639 259.05)"
+        ]
+      },
+      "disabled-ink": {
+        "role": "neutral",
+        "displayName": "Disabled text",
+        "tonalRamp": [
+          "oklch(15% 0.04357 257.02)",
+          "oklch(26% 0.04357 257.02)",
+          "oklch(38% 0.04357 257.02)",
+          "oklch(49% 0.04357 257.02)",
+          "oklch(61% 0.04357 257.02)",
+          "oklch(72% 0.04357 257.02)",
+          "oklch(84% 0.04357 257.02)",
+          "oklch(95% 0.04357 257.02)"
+        ]
+      },
+      "button-ink": {
+        "role": "neutral",
+        "displayName": "Secondary button text",
+        "tonalRamp": [
+          "oklch(15% 0.04336 259.24)",
+          "oklch(26% 0.04336 259.24)",
+          "oklch(38% 0.04336 259.24)",
+          "oklch(49% 0.04336 259.24)",
+          "oklch(61% 0.04336 259.24)",
+          "oklch(72% 0.04336 259.24)",
+          "oklch(84% 0.04336 259.24)",
+          "oklch(95% 0.04336 259.24)"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Unfilled track",
+        "tonalRamp": [
+          "oklch(15% 0.01261 255.51)",
+          "oklch(26% 0.01261 255.51)",
+          "oklch(38% 0.01261 255.51)",
+          "oklch(49% 0.01261 255.51)",
+          "oklch(61% 0.01261 255.51)",
+          "oklch(72% 0.01261 255.51)",
+          "oklch(84% 0.01261 255.51)",
+          "oklch(95% 0.01261 255.51)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Import heading",
+        "purpose": "The main instruction on an empty plate."
+      },
+      "dialog-title": {
+        "displayName": "Dialog title",
+        "purpose": "Name of the task in a modal window."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Inspector sections and the print summary."
+      },
+      "body": {
+        "displayName": "Interface text",
+        "purpose": "Default face and spacing throughout the workspace."
+      },
+      "label": {
+        "displayName": "Setting label",
+        "purpose": "Short names beside print controls."
+      },
+      "button": {
+        "displayName": "Action label",
+        "purpose": "Standard primary and secondary buttons."
+      },
+      "sample": {
+        "displayName": "Selector name",
+        "purpose": "The printer, material or example above its details."
+      },
+      "code": {
+        "displayName": "G-code",
+        "purpose": "Line numbers and printer commands."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elevated",
+        "value": "0 2px 5px #1e345510, 0 6px 20px #243c5e0a, 0 0 0 1px #1e34550d",
+        "purpose": "Tool rails, the layer scrubber and the timeline above the plate."
+      },
+      {
+        "name": "floating",
+        "value": "0 4px 12px #253b5912, 0 12px 40px #253b5919, 0 0 0 1px #1e34550b",
+        "purpose": "Menus, transform editors, progress panels and notices."
+      },
+      {
+        "name": "dialog",
+        "value": "0 15px 80px #13243c30",
+        "purpose": "Modal panels above the dimmed workspace."
+      },
+      {
+        "name": "primary",
+        "value": "inset 0 1px 0 #ffffff1f, 0 2px 4px #1f5eca1a",
+        "purpose": "A shallow edge on blue actions."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px #407fff19",
+        "purpose": "Keyboard and pointer focus on editable fields."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "0.15s ease",
+        "purpose": "Button colors, borders, shadows and field state changes."
+      },
+      {
+        "name": "press",
+        "value": "50ms",
+        "purpose": "Immediate feedback while a button is pressed."
+      },
+      {
+        "name": "toggle",
+        "value": "0.15s ease-out",
+        "purpose": "Switch thumb movement and mobile sheet entry."
+      },
+      {
+        "name": "dialog",
+        "value": "0.16s cubic-bezier(0.21, 0.66, 0.33, 1)",
+        "purpose": "Open a dialog from slightly below its resting position."
+      },
+      {
+        "name": "camera",
+        "value": "290ms",
+        "purpose": "Ease the camera to the requested view with cubic ease-out. Snap to it when reduced motion is requested."
+      },
+      {
+        "name": "indeterminate",
+        "value": "1s linear infinite",
+        "purpose": "Indeterminate job progress until a percentage is available."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-inspector",
+        "value": "1280px"
+      },
+      {
+        "name": "compact-inspector",
+        "value": "1140px"
+      },
+      {
+        "name": "compact-header",
+        "value": "1010px"
+      },
+      {
+        "name": "tablet-inspector",
+        "value": "900px"
+      },
+      {
+        "name": "bottom-sheet",
+        "value": "780px"
+      },
+      {
+        "name": "stacked-picker",
+        "value": "510px"
+      },
+      {
+        "name": "compact-phone",
+        "value": "375px"
+      },
+      {
+        "name": "short-window",
+        "value": "(max-width: 1024px) and (max-height: 540px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Choose file",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary import action on an empty plate.",
+      "html": "<button type=\"button\" class=\"ds-import\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path></svg>Choose file</button>",
+      "css": ".ds-import{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;gap:9px;min-height:41px;border-radius:8px;padding:0 17px;font-size:13.5px;font-weight:580;white-space:nowrap;background:var(--blue,#2864e8);color:#fff;border:1px solid #205ada;box-shadow:inset 0 1px 0 #ffffff1f, 0 2px 4px #1f5eca1a} .ds-import:enabled:hover{background:#1d56d8;border-color:var(--blue-pressed,#154ac9)} .ds-import:enabled:active{background:var(--blue-pressed,#154ac9)} .ds-import:disabled{background:#cad5e6;color:#56677f;border-color:transparent;box-shadow:none}.ds-import:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-import:enabled:active{transition-duration:50ms}.ds-import:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-import{transition:none}}"
+    },
+    {
+      "name": "Try example",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "An alternative beside Choose file.",
+      "html": "<button type=\"button\" class=\"ds-example\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>Try example</button>",
+      "css": ".ds-example{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;gap:9px;min-height:41px;border-radius:8px;padding:0 17px;font-size:13.5px;font-weight:580;white-space:nowrap;background:#ffffffeb;color:#29374d;border:1px solid #c9d4e4;box-shadow:0 1px 2px #10305b09} .ds-example:enabled:hover{background:#f8faff;border-color:#b8c4d6} .ds-example:enabled:active{background:#eff4fa} .ds-example:disabled{background:var(--hover,#f2f5fa);color:#8c98a9;box-shadow:none}.ds-example:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-example:enabled:active{transition-duration:50ms}.ds-example:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-example{transition:none}}"
+    },
+    {
+      "name": "Back to settings",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "A low-emphasis return action above the print summary.",
+      "html": "<button type=\"button\" class=\"ds-return\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>Back to settings</button>",
+      "css": ".ds-return{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;gap:7px;border:0;background:transparent;padding:0;font-size:12.5px;font-weight:560;color:var(--blue,#2864e8)} .ds-return:hover{color:var(--blue-pressed,#154ac9)}.ds-return:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-return:enabled:active{transition-duration:50ms}.ds-return:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-return{transition:none}}"
+    },
+    {
+      "name": "Editing tool",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "A model tool in its selected state beside an available tool.",
+      "html": "<div class=\"ds-tools\" role=\"toolbar\" aria-label=\"Model tools\"><button type=\"button\" aria-pressed=\"true\" aria-label=\"Select object\" title=\"Select object\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z\"></path></svg></button><button type=\"button\" aria-pressed=\"false\" aria-label=\"Move\" title=\"Move\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3v16h16\"></path><path d=\"m5 19 6-6\"></path><path d=\"m2 6 3-3 3 3\"></path><path d=\"m18 16 3 3-3 3\"></path></svg></button></div>",
+      "css": ".ds-tools{display:inline-flex;flex-direction:column;gap:3px;background:#fff;box-shadow:var(--elevated,0 2px 5px #1e345510, 0 6px 20px #243c5e0a, 0 0 0 1px #1e34550d);padding:5px;border-radius:11px} .ds-tools button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;width:37px;height:37px;border:0;padding:0;background:transparent;border-radius:7px;color:#47556a} .ds-tools button:enabled:hover{background:#edf1f7;color:#1f2f46} .ds-tools button:enabled:active{background:#e5eaf3} .ds-tools button[aria-pressed=\"true\"],.ds-tools button[aria-pressed=\"true\"]:enabled:hover{color:var(--blue,#2864e8);background:var(--tint,#eaf1ff)} .ds-tools button:disabled{color:#9daabb}.ds-tools button:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-tools button:enabled:active{transition-duration:50ms}.ds-tools button:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-tools button{transition:none}}"
+    },
+    {
+      "name": "Workspace modes",
+      "kind": "nav",
+      "refersTo": "mode-nav",
+      "description": "Show the current mode with a blue icon, label and underline.",
+      "html": "<nav class=\"ds-modes\" aria-label=\"Workspace mode\"><button type=\"button\" aria-pressed=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>Prepare</button><button type=\"button\" aria-pressed=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg>Preview</button></nav>",
+      "css": ".ds-modes{display:inline-flex;align-items:center;height:var(--header,68px);gap:12px;border-bottom:1px solid var(--line,#e1e6ee);background:#fff} .ds-modes button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;position:relative;height:100%;padding:0 16px;gap:8px;background:transparent;border:0;color:#637189;font-size:14px;font-weight:560} .ds-modes button[aria-pressed=\"true\"],.ds-modes button:enabled:hover{color:var(--blue,#2864e8)} .ds-modes button:disabled:not([aria-pressed=\"true\"]){color:#8691a3} .ds-modes button[aria-pressed=\"true\"]::after{content:\"\";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:2px 2px 0 0;background:var(--blue,#2864e8)} .ds-modes button:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-modes button:enabled:active{transition-duration:50ms}.ds-modes button:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-modes button{transition:none}}@media(max-width:780px){.ds-modes{height:44px;gap:7px}.ds-modes button{gap:5px;padding:0 10px;font-size:13px}.ds-modes button[aria-pressed=\"true\"]::after{height:2px}}"
+    },
+    {
+      "name": "Layer height",
+      "kind": "input",
+      "refersTo": "number-field",
+      "description": "An editable measurement with a separate fixed unit.",
+      "html": "<label class=\"ds-measure\"><input aria-label=\"Layer height\" type=\"number\" inputmode=\"decimal\" min=\"0.04\" max=\"5\" step=\"0.01\" value=\"0.20\" required=\"required\"/><span>mm</span></label>",
+      "css": ".ds-measure{display:inline-flex;gap:5px;align-items:center;box-sizing:border-box;width:126px;height:34px;padding:0 10px;background:#fff;color:var(--ink,#192436);border:1px solid var(--field,#d7dee8);border-radius:7px;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;font-size:13px;transition:border-color .15s,box-shadow .15s} .ds-measure:hover{border-color:#b1bfd3} .ds-measure:focus-within,.ds-measure:has(input:focus-visible){border-color:#5289fd;box-shadow:0 0 0 3px #407fff19} .ds-measure:has(input:invalid){border-color:#c46245} .ds-measure input{appearance:textfield;background:transparent;border:0;padding:0;min-width:0;flex:1;height:85%;font:inherit;letter-spacing:inherit;font-weight:520;color:inherit;outline:0;caret-color:var(--blue,#2864e8)} .ds-measure input::-webkit-inner-spin-button,.ds-measure input::-webkit-outer-spin-button{appearance:none;margin:0} .ds-measure span{font-size:12px;color:var(--muted,#627087)} @media(prefers-reduced-motion: reduce){.ds-measure{transition:none}}"
+    },
+    {
+      "name": "Nozzle presets",
+      "kind": "chip",
+      "refersTo": "nozzle-chip",
+      "description": "Nozzle options in millimeters for the selected Bambu Lab A1.",
+      "html": "<div class=\"ds-nozzles\" role=\"group\" aria-label=\"Bambu Lab A1 nozzle sizes in millimeters\"><button type=\"button\" aria-pressed=\"false\" aria-label=\"0.2 mm nozzle\">0.2</button><button type=\"button\" aria-pressed=\"true\" aria-label=\"0.4 mm nozzle\">0.4</button><button type=\"button\" aria-pressed=\"false\" aria-label=\"0.6 mm nozzle\">0.6</button><button type=\"button\" aria-pressed=\"false\" aria-label=\"0.8 mm nozzle\">0.8</button></div>",
+      "css": ".ds-nozzles{display:inline-flex;flex-wrap:wrap;gap:5px;padding:9px 0} .ds-nozzles button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;background:#fff;color:var(--ink,#192436);border:1px solid var(--field,#d7dee8);border-radius:6px;font-size:12px;line-height:1.3;font-weight:540;padding:6px 9px;min-height:29px} .ds-nozzles button:hover{border-color:var(--blue,#2864e8);color:var(--blue,#2864e8)} .ds-nozzles button[aria-pressed=\"true\"]{background:var(--blue,#2864e8);border-color:var(--blue,#2864e8);color:#fff}.ds-nozzles button:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-nozzles button:enabled:active{transition-duration:50ms}.ds-nozzles button:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-nozzles button{transition:none}}"
+    },
+    {
+      "name": "Filament selector",
+      "kind": "card",
+      "refersTo": "sample-row",
+      "description": "The selected spool with its nozzle and bed temperatures.",
+      "html": "<button type=\"button\" class=\"ds-filament\" aria-label=\"Select filament, Bambu PLA Basic\"><svg viewBox=\"0 0 54 54\" width=\"46\" height=\"46\" aria-hidden=\"true\" class=\"ds-spool\"><defs><linearGradient id=\"ds-strata-coil\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#181828\" stop-opacity=\".17\"></stop><stop offset=\".25\" stop-color=\"#fff\" stop-opacity=\".32\"></stop><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\"0\"></stop><stop offset=\".83\" stop-color=\"#151522\" stop-opacity=\".28\"></stop><stop offset=\"1\" stop-color=\"#151522\" stop-opacity=\".5\"></stop></linearGradient><linearGradient id=\"ds-strata-rim\" x1=\"0\" x2=\".6\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#828B97\"></stop><stop offset=\".46\" stop-color=\"#3C424B\"></stop><stop offset=\"1\" stop-color=\"#171B23\"></stop></linearGradient></defs><g transform=\"rotate(-20 27 27)\"><ellipse cx=\"15\" cy=\"27\" rx=\"10\" ry=\"21\" fill=\"url(#ds-strata-rim)\"></ellipse><ellipse cx=\"16.5\" cy=\"27\" rx=\"10\" ry=\"21\" fill=\"#262A31\"></ellipse><path d=\"M16 10H37V44H16C4 44 4 10 16 10\" fill=\"#FF753F\"></path><path d=\"M16 10H37V44H16C4 44 4 10 16 10\" fill=\"url(#ds-strata-coil)\"></path><path d=\"M16 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M17.42 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M18.84 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M20.259999999999998 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M21.68 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M23.1 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M24.52 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M25.939999999999998 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M27.36 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M28.78 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M30.2 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M31.619999999999997 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M33.04 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M34.46 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M35.879999999999995 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><path d=\"M37.3 10c-11 0-11 34 0 34\" fill=\"none\" stroke=\"#1a1e28\" stroke-opacity=\".22\" stroke-width=\".55\"></path><ellipse cx=\"37\" cy=\"27\" rx=\"10.5\" ry=\"21\" fill=\"#202630\"></ellipse><ellipse cx=\"39\" cy=\"27\" rx=\"10.5\" ry=\"21\" fill=\"url(#ds-strata-rim)\" stroke=\"#343A45\" stroke-width=\".7\"></ellipse><ellipse cx=\"39\" cy=\"27\" rx=\"7.3\" ry=\"15\" fill=\"none\" stroke=\"#939BA8\" stroke-opacity=\".35\"></ellipse><ellipse cx=\"39\" cy=\"27\" rx=\"4\" ry=\"8\" fill=\"#181B22\" stroke=\"#818798\" stroke-width=\"1\"></ellipse><ellipse cx=\"40\" cy=\"27\" rx=\"2.65\" ry=\"6.5\" fill=\"#E0E5EC\"></ellipse></g></svg><span class=\"ds-choice\"><strong>Bambu PLA Basic</strong><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"></path></svg>220 °C<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 8c2-3-2-3 0-6\"></path><path d=\"M15.5 8c2-3-2-3 0-6\"></path><path d=\"M6 10h.01\"></path><path d=\"M6 14h.01\"></path><path d=\"M10 16v-4\"></path><path d=\"M14 16v-4\"></path><path d=\"M18 16v-4\"></path><path d=\"M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3\"></path><path d=\"M5 20v2\"></path><path d=\"M19 20v2\"></path></svg>65 °C</span></span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></button>",
+      "css": ".ds-filament{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;width:100%;min-height:68px;gap:12px;justify-content:flex-start;padding:11px 12px;border:1px solid var(--field,#d7dee8);border-radius:9px;background:#fff;color:var(--ink,#192436);text-align:left;box-shadow:0 1px 2px #20385a06} .ds-filament:enabled:hover{background:#f8faff;border-color:#b5c3d9} .ds-filament .ds-spool{width:44px;height:44px;flex:none} .ds-filament>svg:last-child{color:#607089;margin-left:auto;flex:none} .ds-choice{min-width:0;display:flex;flex-direction:column;gap:6px} .ds-choice strong{font-size:13.5px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-choice span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;font-weight:450;color:var(--muted,#627087)} .ds-choice svg+svg{margin-left:7px}.ds-filament:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-filament:enabled:active{transition-duration:50ms}.ds-filament:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-filament{transition:none}}"
+    },
+    {
+      "name": "Play simulation",
+      "kind": "button",
+      "refersTo": "play-button",
+      "description": "The circular playback control on the timeline.",
+      "html": "<button type=\"button\" class=\"ds-play\" aria-label=\"Play simulation\" title=\"Play simulation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"></path></svg></button>",
+      "css": ".ds-play{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;border:0;padding:0;border-radius:50%;height:34px;width:34px;background:var(--blue,#2864e8);color:white} .ds-play:enabled:hover{background:var(--blue-pressed,#154ac9)}.ds-play:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-play:enabled:active{transition-duration:50ms}.ds-play:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-play{transition:none}}"
+    },
+    {
+      "name": "Layer scrubber",
+      "kind": "custom",
+      "refersTo": "layer-scrubber",
+      "description": "Step one layer at a time or drag vertically to a specific layer.",
+      "html": "<div class=\"ds-layers\"><button type=\"button\" aria-label=\"Next layer\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 15-6-6-6 6\"></path></svg></button><input type=\"range\" aria-label=\"Layer\" min=\"1\" max=\"475\" value=\"259\"/><button type=\"button\" aria-label=\"Previous layer\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></div>",
+      "css": ".ds-layers{display:inline-flex;flex-direction:column;align-items:center;gap:4px;border-radius:11px;padding:4px;background:#fff;box-shadow:var(--elevated,0 2px 5px #1e345510, 0 6px 20px #243c5e0a, 0 0 0 1px #1e34550d);height:170px} .ds-layers button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;letter-spacing:-0.168px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s;height:30px;width:30px;background:transparent;color:#47556a;border:0;border-radius:7px;padding:0} .ds-layers button:enabled:hover{background:#edf1f7;color:#1f2f46} .ds-layers button:enabled:active{background:#e5eaf3}.ds-layers button:disabled{color:#a5afbf} .ds-layers input{appearance:none;writing-mode:vertical-lr;direction:rtl;flex:1;min-height:0;width:5px;margin:6px 0;border-radius:10px;touch-action:none;padding:0;border:0;cursor:pointer;background:#e3e9f1 linear-gradient(var(--blue,#2864e8),var(--blue,#2864e8)) bottom/100% 54.53% no-repeat} .ds-layers input:focus-visible{outline:3px solid #4283ff80;outline-offset:6px} .ds-layers input::-webkit-slider-thumb{appearance:none;background:#fff;border:2px solid var(--blue,#2864e8);box-shadow:0 1px 3px #29497e33;cursor:grab;border-radius:50%;height:15px;width:15px} .ds-layers input::-moz-range-thumb{background:#fff;border:2px solid var(--blue,#2864e8);box-shadow:0 1px 3px #29497e33;cursor:grab;border-radius:50%;height:11px;width:11px} .ds-layers input:active::-webkit-slider-thumb{cursor:grabbing}.ds-layers button:focus-visible{outline:3px solid #4283ff80;outline-offset:2px}.ds-layers button:enabled:active{transition-duration:50ms}.ds-layers button:disabled{cursor:default}@media(prefers-reduced-motion: reduce){.ds-layers button{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Matte Sample Board",
+    "overview": "Strata puts the part on a softly lit, measured surface. The grid shows scale, a shadow shows where the part meets the bed, and the color of the spool carries through to the model. White controls around the plate give the eye a steady reference as the camera moves.\n\nThe inspector pairs small pictures with useful measurements. A printer comes with its nozzle and build volume. A spool comes with both temperatures. Short labels and aligned numerals make it easy to compare settings without losing sight of the geometry.",
+    "keyCharacteristics": [
+      "A cool porcelain background and a graphite type palette.",
+      "Blue controls around a model whose color belongs to the selected material.",
+      "Compact two-line selectors with recognizable printer and spool images.",
+      "A persistent action bar and a separate scrolling inspector."
+    ],
+    "rules": [
+      {
+        "name": "The Material Color Rule",
+        "body": "Changing the filament changes the spool and model together. Keep the control palette independent of that choice.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "Keep the unit next to its value, outside the editable digits. Use tabular figures in the inspector and timeline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating Tools Rule",
+        "body": "Separate fixed panels with fine lines. Use a shallow shadow for controls over the plate, a deeper shadow for menus and transform editors, and a dimmed backdrop for dialogs.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair the selected machine and material with their current specifications.",
+      "Do keep the main action visible while settings or print details scroll.",
+      "Do show the layer number and its Z position in millimeters during playback."
+    ],
+    "donts": [
+      "Don't recolor controls to match the selected filament.",
+      "Don't use a fixed decorative grid in place of the machine's bed geometry.",
+      "Don't rely on a color swatch alone to identify a toolpath or its visibility."
+    ]
+  }
+}
