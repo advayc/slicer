@@ -201,6 +201,7 @@ describe('qualified printer catalog', () => {
       ).overrides,
     ).toEqual({ wall_loops: 4, enable_support: true, sparse_infill_density: 40 })
     const invalidOverrides: Record<string, string | number>[] = [
+      { stale_profile_option: 10 },
       { machine_start_gcode: 'M999' },
       { width: 75 },
       { enable_support: 1 },

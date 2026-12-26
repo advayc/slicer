@@ -230,6 +230,24 @@ describe('OrcaSlicer print body', () => {
     expect(m.positions.slice(0, 6)).toEqual(Float32Array.of(50, 30, 0.6, 50, 30, 0.2))
   })
 
+  it('uses the layer Z annotation on the first extrusion after XY positioning', () => {
+    const g = lines(
+      'G90',
+      'M83',
+      ';LAYER_CHANGE',
+      ';Z:0.2',
+      'G1 X5 Y5 F600',
+      ';TYPE:Outer wall',
+      'G1 X10 Y5 E.4',
+      ';TYPE:Custom',
+    )
+    const m = parseOrcaMotion(g, { bounds })
+    expect(m.lines).toEqual(Uint32Array.of(7))
+    expect(m.positions).toEqual(Float32Array.of(5, 5, 0.2, 10, 5, 0.2))
+    expect(m.filament).toBeCloseTo(0.4)
+    expect(m.layers.map(({ z }) => z)).toEqual([0.2])
+  })
+
   it('rejects an off-plate purge when a printer puts it inside the print body', () => {
     const g = lines(
       'M83',
