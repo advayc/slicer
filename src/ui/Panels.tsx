@@ -327,14 +327,15 @@ export function Samples({ w, close }: Props) {
 export function Info({ w, formats, close }: Props & { formats: boolean }) {
   const { source } = w.catalog?.index ?? {}
   return (
-    <Dialog title={formats ? 'Supported files' : 'Using Strata'} close={close} className="help-dialog">
+    <Dialog title={formats ? 'Supported files' : 'Using slicer'} close={close} className="help-dialog">
       <div className="panel-body">
         {!formats && (
           <>
             <h3>From model to print</h3>
             <p>
-              Drop a model on the plate or try an example. Choose your printer, nozzle, filament and process.
-              Slice the plate, then play the toolpath or scrub through individual layers.
+              Drop a model on the plate or try an example. You can also open G-code to preview its toolpath.
+              Choose your printer, nozzle, filament and process to slice a plate, then play the toolpath or
+              scrub through individual layers.
             </p>
             <p>
               Verify the exact machine, build surface, temperatures and start and end commands before
@@ -343,21 +344,24 @@ export function Info({ w, formats, close }: Props & { formats: boolean }) {
             </p>
             <h3>Files and controls</h3>
             <p>
-              Open the project menu to save or reopen a .strata file, or export your layout as STL. Download
+              Open the project menu to save or reopen a .slicer file, or export your layout as STL. Download
               G-code from Preview. Eligible Bambu profiles also offer a .gcode.3mf package.
             </p>
             <div className="shortcut-list">
               {[
-                ['Orbit / pan', 'Drag / right-drag'],
-                ['Zoom', 'Scroll or pinch'],
+                ['Orbit / pan / zoom', 'Drag / right-drag / scroll'],
                 ['Fit view', 'F'],
-                ['Select, move, rotate, scale', 'V  M  R  S'],
-                ['Duplicate', 'Ctrl / ⌘ D'],
-                ['Undo / redo', 'Ctrl / ⌘ Z / ⇧ Z'],
-                ['Import model', 'Ctrl / ⌘ O'],
-                ['Save project', 'Ctrl / ⌘ S'],
-                ['Slice plate', 'Ctrl / ⌘ Enter'],
-                ['Play or pause', 'Space'],
+                ['Select / move / rotate / scale', 'V / M / R / S'],
+                ['Duplicate / delete', 'Ctrl/⌘ D / Del'],
+                ['Clear plate', 'C'],
+                ['Undo / redo', 'Ctrl/⌘ Z / ⇧Z'],
+                ['Import / save project', 'Ctrl/⌘ O / S'],
+                ['Export G-code / STL', 'Ctrl/⌘ E / ⇧S'],
+                ['Slice / preview', 'Ctrl/⌘ Enter'],
+                ['Play / pause', 'Space'],
+                ['Prev / next layer', '← → or [ ]'],
+                ['First / last layer', 'Home / End'],
+                ['Show shortcuts', '?'],
               ].map(([label, combo]) => (
                 <div key={label}>
                   {label}
@@ -383,9 +387,13 @@ export function Info({ w, formats, close }: Props & { formats: boolean }) {
           For other CAD files, export STEP or a mesh. Each file becomes one object. For 3MF, export one plate
           without negative volumes. Reapply print settings here.
         </p>
+        <h3>G-code previews</h3>
         <p>
-          Unitless meshes use millimeters. Use Scale to convert inches. Limit of 100 MiB per model and two
-          million triangles per plate.
+          G-code (.gcode, .gco, .g) is parsed locally for toolpath playback. It is not executed or re-sliced.
+        </p>
+        <p>
+          Unitless meshes use millimeters. Use Scale to convert inches. Models and G-code files are limited to
+          100 MiB; plates are limited to two million triangles.
         </p>
         <h3>
           <ShieldCheck />
@@ -398,7 +406,7 @@ export function Info({ w, formats, close }: Props & { formats: boolean }) {
         </p>
         <h3>Engine and licenses</h3>
         <p>
-          Strata uses the Muon3D Slicer Engine based on OrcaSlicer and its vendor profiles. The engine runs in
+          Slicer uses the Muon3D Slicer Engine based on OrcaSlicer and its vendor profiles. The engine runs in
           a separate worker under the GNU AGPL v3. <DownloadLink path="engine/NOTICE">Notice</DownloadLink> ·{' '}
           <DownloadLink path="engine/LICENSE">License</DownloadLink> ·{' '}
           <DownloadLink path="engine/THIRD-PARTY-NOTICES.md">Third parties</DownloadLink> ·{' '}

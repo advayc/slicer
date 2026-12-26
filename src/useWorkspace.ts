@@ -1,6 +1,6 @@
 import { cancellable } from './task'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { importModel } from './import'
+import { importModel, maxBytes } from './import'
 import {
   arrange,
   checkCapacity,
@@ -20,7 +20,7 @@ import {
 import { decodeProject, download, encodeProject, plateSTL, type Project } from './model/project'
 import { sample } from './model/examples'
 import { canPackageBambu, packageBambu } from './package3mf'
-import { defaultMachine, loadCatalog, loadPrinter, type Catalog } from './slicer/profiles'
+import { defaultMachine, first, loadCatalog, loadPrinter, type Catalog } from './slicer/profiles'
 import { bedFromConfig, initialBed } from './slicer/bed'
 import {
   resolveSettings,
@@ -33,7 +33,7 @@ import {
   type Settings,
   type Value,
 } from './slicer/settings'
-import { runSlice, type Job, type Progress } from './slicer/run'
+import { analyzeImportedJob, runSlice, type Job, type Progress } from './slicer/run'
 import { recentSelection, remember, startingSettings } from './slicer/preferences'
 
 type Snapshot = { project: Project; selectedId?: number }
@@ -301,9 +301,37 @@ export function useWorkspace() {
       notify('Wait for the printer profiles to finish loading, then try again.')
       return
     }
+    const gcodeFiles = files.filter((file) => /\.(?:gcode|gco|g)$/i.test(file.name))
+    if (gcodeFiles.length) {
+      void run('import', 'Reading G-code', async (signal, progress) => {
+        if (files.length !== 1) throw new Error('Import one G-code file at a time.')
+        const [file] = gcodeFiles
+        if (!file.size) throw new Error('This G-code file is empty.')
+        if (file.size > maxBytes) throw new Error('This G-code file exceeds 100 MiB.')
+        if (!configs) throw new Error('Printer settings are not ready. Try again.')
+        progress({ message: 'Reading ' + file.name, percent: 10 })
+        const bytes = new Uint8Array(await file.arrayBuffer())
+        signal.throwIfAborted()
+        const result = await analyzeImportedJob(
+          {
+            bytes,
+            bed,
+            nozzle: Number(first(configs.machine, 'nozzle_diameter')),
+            layerHeight: Number(configs.process.layer_height),
+            flavor: first(configs.machine, 'gcode_flavor'),
+          },
+          signal,
+        )
+        signal.throwIfAborted()
+        setJob({ ...result, warnings: [] })
+        setPreview(true)
+        setTool('select')
+      })
+      return
+    }
     void run('import', 'Reading model', async (signal, progress) => {
-      if (files.some((file) => /\.strata$/i.test(file.name))) {
-        if (files.length !== 1) throw new Error('Open one Strata project at a time.')
+      if (files.some((file) => /\.slicer$/i.test(file.name))) {
+        if (files.length !== 1) throw new Error('Open one slicer project at a time.')
         const decoded = await decodeProject(files[0], catalog!, signal)
         signal.throwIfAborted()
         change(() => decoded)
@@ -356,20 +384,22 @@ export function useWorkspace() {
   const canPackage = !!(configs && canPackageBambu(configs, printer?.modelId))
   function exportFile(type: 'project' | 'stl' | 'gcode' | 'bambu') {
     if (!project || task.current) return
+    const currentJob = job
     try {
-      if (type === 'project') download(fileBase + '.strata', encodeProject(project))
+      if (type === 'project') download(fileBase + '.slicer', encodeProject(project))
       else if (type === 'stl' && items.length) download(fileBase + '.stl', plateSTL(items))
-      else if (job && type === 'gcode')
-        download(fileBase + '.gcode', new Blob([job.code], { type: 'text/plain' }))
-      else if (job && canPackage && configs && printer?.modelId && type === 'bambu') {
+      else if (currentJob && type === 'gcode')
+        download(fileBase + '.gcode', new Blob([currentJob.code], { type: 'text/plain' }))
+      else if (currentJob?.stats && canPackage && configs && printer?.modelId && type === 'bambu') {
+        const stats = currentJob.stats
         const modelId = printer.modelId
         void run('package', 'Creating Bambu package', async (signal) => {
           const data = await packageBambu(
             {
               configs,
               modelId,
-              stats: job.stats,
-              gcode: new TextEncoder().encode(job.code),
+              stats,
+              gcode: new TextEncoder().encode(currentJob.code),
               objects: printObjects(items),
             },
             signal,

@@ -14,6 +14,7 @@ export interface Part extends Transform {
   name: string
   source: Float32Array
   warnings: string[]
+  color?: string
 }
 export interface Placed {
   part: Part
@@ -29,10 +30,15 @@ export const maxTriangles = 2_000_000
 export function identity(): Transform {
   return { x: 0, y: 0, rotation: [0, 0, 0], scale: [100, 100, 100] }
 }
-export function partFrom(name: string, positions: Float32Array, warnings: string[] = []): Part {
+export function partFrom(
+  name: string,
+  positions: Float32Array,
+  warnings: string[] = [],
+  color?: string,
+): Part {
   if (!positions.length || positions.length % 9 || positions.length > maxTriangles * 9)
     throw new Error('Invalid mesh size.')
-  return { id: ++sequence, name, source: positions, warnings, ...identity() }
+  return { id: ++sequence, name, source: positions, warnings, color, ...identity() }
 }
 export function copyPart(part: Part) {
   return { ...part, id: ++sequence }

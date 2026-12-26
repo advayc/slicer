@@ -2,6 +2,7 @@ export interface ImportedModel {
   /** Unindexed triangle positions in millimetres, Z up. Original placement is preserved. */
   positions: Float32Array
   warnings: string[]
+  colors?: string[]
 }
 
 export const extensions: string[] = [

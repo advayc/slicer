@@ -10,14 +10,14 @@ import type { Motion } from '../motion'
 import { printObjects, type Placed } from '../model/plate'
 import { first, type Catalog } from './profiles'
 import type { Bed } from './bed'
-import type { AnalysisInput } from './analyze'
+import type { AnalysisInput, ImportedGcodeInput } from './analyze'
 import AnalysisWorker from './analyze.worker.ts?worker&inline'
 import { settingsIssue } from './settings'
 
 export interface Job {
   code: string
   motion: Motion
-  stats: GcodeStats
+  stats?: GcodeStats
   warnings: string[]
 }
 export interface Progress {
@@ -29,10 +29,20 @@ function analyzeJob(input: AnalysisInput, signal: AbortSignal) {
   // Keep the small verifier with the page. A long slice can still finish
   // and be exported if the static host goes away after the engine loads.
   return runWorker<Pick<Job, 'motion' | 'code'>>(new AnalysisWorker(), {
-    input,
+    input: { kind: 'slice', input },
     signal,
     transfer: [input.bytes.buffer as ArrayBuffer],
     failure: 'The preview stopped. Save your project and try again with a smaller job.',
+  })
+}
+
+export function analyzeImportedJob(input: ImportedGcodeInput, signal: AbortSignal) {
+  return runWorker<Pick<Job, 'motion' | 'code'>>(new AnalysisWorker(), {
+    input: { kind: 'import', input },
+    signal,
+    transfer: [input.bytes.buffer as ArrayBuffer],
+    timeoutMessage: 'G-code parsing took over two minutes. Try a smaller file.',
+    failure: 'The G-code reader stopped. Reload the page or try a smaller file.',
   })
 }
 
@@ -45,7 +55,7 @@ async function start(catalog: Catalog, signal: AbortSignal, threaded: boolean) {
   if (!manifest.host) throw new Error('The slicing runtime is missing. Refresh the page.')
   const url = new URL(manifest.host.file, base)
   if (url.origin !== location.origin) throw new Error('Invalid worker address.')
-  const worker = new Worker(url, { type: 'module', name: 'Strata · OrcaSlicer' })
+  const worker = new Worker(url, { type: 'module', name: 'Slicer · OrcaSlicer' })
   const engine = new EngineConnection(workerTransport(worker))
   const close = () => {
     signal.removeEventListener('abort', close)
@@ -53,7 +63,7 @@ async function start(catalog: Catalog, signal: AbortSignal, threaded: boolean) {
   }
   signal.addEventListener('abort', close, { once: true })
   try {
-    const { engine: info, variants } = await engine.open({ name: 'Strata', version: '0.1.0' })
+    const { engine: info, variants } = await engine.open({ name: 'Slicer', version: '0.1.0' })
     if (
       info.orca.commit !== catalog.index.engine.orca.commit ||
       info.commit !== catalog.index.source.commit

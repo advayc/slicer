@@ -29,7 +29,7 @@ Open http://127.0.0.1:5273/. Runs fully local (engine, profiles, fonts, CAD kern
 - Export plate as STL merges transformed parts.
 - Unsaved work lives in current tab. Local storage keeps last machine/color and plate/generic setup.
 
-Shortcuts: `Ctrl/⌘+O` import · `Ctrl/⌘+S` save · `Ctrl/⌘+Enter` slice/preview · `Ctrl/⌘+D` duplicate · `Ctrl/⌘+Z/⇧Z` undo/redo · `V/M/R/S` select/move/rotate/scale · `Space` play/pause · `F` fit · `Del` remove.
+Shortcuts: `Ctrl/⌘+O` import · `Ctrl/⌘+S` save · `Ctrl/⌘+⇧+S` export STL · `Ctrl/⌘+E` export G-code · `Ctrl/⌘+Enter` slice · `Ctrl/⌘+D` duplicate · `Ctrl/⌘+Z/⇧Z` undo/redo · `V/M/R/S` select/move/rotate/scale · `F` fit · `Del` remove · `Space` play/pause · `←/→` or `[/]` layer step · `Home/End` first/last · `?` shortcuts.
 
 ## Supported files
 

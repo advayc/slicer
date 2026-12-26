@@ -48,16 +48,23 @@ export default function App() {
         else w.setTool('select')
         return
       }
+      if (event.key === '?' && !w.busy) {
+        event.preventDefault()
+        show('help')
+        return
+      }
       if (w.busy || !w.project) return
       if (event.metaKey || event.ctrlKey) {
-        if (!['s', 'o', 'd', 'z', 'y', 'enter'].includes(key)) return
+        if (!['s', 'o', 'd', 'z', 'y', 'e', 'enter'].includes(key)) return
         event.preventDefault()
-        if (key === 's') w.exportFile('project')
-        if (key === 'o') importFile()
-        if (key === 'd' && !w.preview) w.duplicate()
-        if (key === 'z') event.shiftKey ? w.redo() : w.undo()
-        if (key === 'y') w.redo()
-        if (key === 'enter') w.slice()
+        if (key === 's' && event.shiftKey) w.exportFile('stl')
+        else if (key === 's') w.exportFile('project')
+        else if (key === 'o') importFile()
+        else if (key === 'd' && !w.preview) w.duplicate()
+        else if (key === 'z') event.shiftKey ? w.redo() : w.undo()
+        else if (key === 'y') w.redo()
+        else if (key === 'e' && w.job) w.exportFile('gcode')
+        else if (key === 'enter') w.slice()
         return
       }
       if (
@@ -73,10 +80,19 @@ export default function App() {
           event.preventDefault()
           player.toggle()
         }
-        if (key === 'arrowright' || key === 'arrowleft') {
+        if (key === 'arrowright' || key === 'arrowleft' || key === '[' || key === ']') {
           event.preventDefault()
-          player.goLayer(player.current + (key === 'arrowleft' ? -1 : 1))
+          player.goLayer(player.current + (key === 'arrowleft' || key === '[' ? -1 : 1))
         }
+        if (key === 'home' || key === 'end') {
+          event.preventDefault()
+          player.goLayer(key === 'home' ? 1 : (player.motion?.layers.length ?? 1))
+        }
+        return
+      }
+      if (key === 'c' && !w.preview && w.items.length) {
+        event.preventDefault()
+        w.newPlate()
         return
       }
       if (!w.selected) return
@@ -102,7 +118,7 @@ export default function App() {
     return () => media.removeEventListener('change', dismiss)
   }, [])
   useEffect(() => {
-    document.title = (w.project?.title || '3D print slicer') + ' · Strata'
+    document.title = (w.project?.title || '3D print slicer') + ' · Slicer'
   }, [w.project?.title])
   const ready = !w.busy && !!w.project && !panel
 
@@ -141,8 +157,8 @@ export default function App() {
         multiple
         type="file"
         ref={files}
-        aria-label="Import CAD files"
-        accept={extensions.map((k) => '.' + k).join(',') + ',.strata'}
+        aria-label="Import models or G-code"
+        accept={extensions.map((k) => '.' + k).join(',') + ',.slicer,.gcode,.gco,.g'}
         onChange={(e) => {
           if (e.target.files) w.openFiles(e.target.files)
           e.target.value = ''
@@ -152,8 +168,8 @@ export default function App() {
         hidden
         type="file"
         ref={projects}
-        aria-label="Open Strata project"
-        accept=".strata"
+        aria-label="Open slicer project"
+        accept=".slicer"
         onChange={(e) => {
           if (e.target.files) w.openFiles(e.target.files)
           e.target.value = ''

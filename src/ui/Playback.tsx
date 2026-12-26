@@ -219,8 +219,8 @@ export function Summary({ w, open, p }: { p: Player } & Pick<Common, 'w' | 'open
   const info = useMemo(() => job && summary(job.motion), [job])
   if (!job || !printer || !settings || !info) return null
   const { stats, motion: m } = job
-  const weight = stats.filamentG != null && stats.filamentG > 0 ? stats.filamentG : null
-  const time = stats.printTimeText || clock(m.duration)
+  const weight = stats?.filamentG != null && stats.filamentG > 0 ? stats.filamentG : null
+  const time = stats?.printTimeText || clock(m.duration)
   function toggle(i: number) {
     p.setHidden((h) => (h.includes(i) ? h.filter((x) => x !== i) : [...h, i]))
   }
@@ -231,7 +231,7 @@ export function Summary({ w, open, p }: { p: Player } & Pick<Common, 'w' | 'open
           <ArrowLeft />
           Back to settings
         </button>
-        <h2>Print summary</h2>
+        <h2>{stats ? 'Print summary' : 'G-code preview'}</h2>
         <div className="summary-data">
           <div>
             <Clock3 />
@@ -243,7 +243,7 @@ export function Summary({ w, open, p }: { p: Player } & Pick<Common, 'w' | 'open
             <span>Filament</span>
             <strong>
               {weight != null ? +weight.toFixed(2) + ' g · ' : ''}
-              {+((stats.filamentMm ?? m.filament) / 1000).toFixed(2)} m
+              {+((stats?.filamentMm ?? m.filament) / 1000).toFixed(2)} m
             </strong>
           </div>
           <div>
@@ -260,13 +260,22 @@ export function Summary({ w, open, p }: { p: Player } & Pick<Common, 'w' | 'open
           )}
         </div>
         <div className="job-meta">
-          {printer.ref.image && <img alt="" src={printer.ref.image} />}
-          <div>
-            <strong>{printer.ref.model}</strong>
-            <span>
-              {printer.ref.nozzle} mm · {alias(settings.material)}
-            </span>
-          </div>
+          {stats ? (
+            <>
+              {printer.ref.image && <img alt="" src={printer.ref.image} />}
+              <div>
+                <strong>{printer.ref.model}</strong>
+                <span>
+                  {printer.ref.nozzle} mm · {alias(settings.material)}
+                </span>
+              </div>
+            </>
+          ) : (
+            <div>
+              <strong>Imported G-code</strong>
+              <span>Preview checked against the selected printer's build volume</span>
+            </div>
+          )}
         </div>
         <button
           className="button code-button"
@@ -278,7 +287,7 @@ export function Summary({ w, open, p }: { p: Player } & Pick<Common, 'w' | 'open
           <CodeXml />
           View G-code<span>{m.lineCount.toLocaleString()} lines</span>
         </button>
-        {w.canPackage && (
+        {w.canPackage && stats && (
           <button className="text-button package-link" onClick={() => w.exportFile('bambu')}>
             <Download />
             Download Bambu .gcode.3mf
