@@ -86,7 +86,7 @@ export default function App() {
         }
         if (key === 'home' || key === 'end') {
           event.preventDefault()
-          player.goLayer(key === 'home' ? 1 : (player.motion?.layers.length ?? 1))
+          player.goLayer(key === 'home' ? 0 : (player.motion?.layers.length ?? 1) - 1)
         }
         return
       }

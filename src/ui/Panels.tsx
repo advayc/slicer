@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Grid2X2, Hexagon, Star } from 'lucide-react'
 import { Box, Check, ChevronRight, Cog, FileBox, Flower2, Printer, Search, ShieldCheck } from 'lucide-react'
 import type { Workspace } from '../useWorkspace'
 import { alias, first, plates, type Plate } from '../slicer/profiles'
@@ -299,7 +300,7 @@ export function Samples({ w, close }: Props) {
     <Dialog title="Try an example" close={close} className="sample-dialog">
       <div className="examples">
         {examples.map(({ name, detail }, i) => {
-          const Icon = [Flower2, Cog, Box][i]
+          const Icon = [Flower2, Cog, Box, Grid2X2, Star, Hexagon][i]
           return (
             <button
               key={name}
