@@ -108,6 +108,38 @@ describe('single-nozzle Bambu print package', () => {
     await expect(packageBambu(missing)).rejects.toThrow('estimates')
   }, 30000)
 
+  it('treats a missing or non-numeric density as unknown mass, not a slice error', async () => {
+    // The engine config lives in the G-code header. Rewrite the filament_density
+    // line to simulate upstream presets that omit or malform the value, with no
+    // computed mass. Packaging must keep the G-code and omit mass, matching the
+    // slicer's own `density > 0` rule, rather than rejecting the whole job.
+    const header = Buffer.from(job.gcode.subarray(0, 64 * 1024)).toString('latin1')
+    const line = header.match(/^; filament_density = .*$/m)
+    expect(line).not.toBeNull()
+    const stats = { ...job.stats, filamentG: null }
+    for (const value of ['', '0', '0.0', 'nil']) {
+      const edited = Buffer.from(
+        Buffer.from(job.gcode).toString('latin1').replace(line![0], `; filament_density = ${value}`),
+        'latin1',
+      )
+      const gcode = new Uint8Array(edited)
+      const contents = unzipSync(await packageBambu({ ...job, gcode, stats }))
+      const info = strFromU8(contents['Metadata/slice_info.config'])
+      expect(info).not.toContain('key="weight"')
+      expect(info).not.toContain('used_g=')
+      expect(info).toContain('used_m="' + (job.stats.filamentMm! / 1000).toFixed(2) + '"')
+      expect(Buffer.from(contents['Metadata/plate_1.gcode']).equals(gcode)).toBe(true)
+    }
+    // A positive density with no computed mass is a genuine inconsistency.
+    const positive = Buffer.from(
+      Buffer.from(job.gcode).toString('latin1').replace(line![0], '; filament_density = 1.24'),
+      'latin1',
+    )
+    await expect(packageBambu({ ...job, gcode: new Uint8Array(positive), stats })).rejects.toThrow(
+      'estimates',
+    )
+  }, 30000)
+
   it('renders real 512/128 PNGs and a top-down object identification mask', () => {
     for (const [name, side] of [
       ['plate_1', 512],

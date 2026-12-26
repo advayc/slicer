@@ -65,7 +65,10 @@ export function describe(job: BambuJob) {
   const { printTimeSeconds: time, filamentMm: mm, layers } = stats
   // A preset without a density still has a measurable extrusion length.
   // Keep its G-code intact and omit unavailable mass estimates from XML.
-  const grams = stats.filamentG ?? (Number(config.filament_density) === 0 ? 0 : null)
+  // Match the slicer's own `density > 0` rule: a missing, zero, negative or
+  // non-numeric density means mass is unknown (sentinel 0, omitted below),
+  // not a slice error. Only a positive density with no computed mass is wrong.
+  const grams = stats.filamentG ?? (Number(config.filament_density) > 0 ? null : 0)
   if (
     time == null ||
     mm == null ||
